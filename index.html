@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Undertale Love ❤️</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:'Press Start 2P', monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+
+/* SOBRE */
+.envelope{
+  width:440px;
+  height:280px;
+  background:white;
+  border:6px solid red;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+
+
+.heart{
+  font-size:64px;
+  color:red;
+  animation:beat 1s infinite;
+}
+
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.45);}
+}
+
+
+/* CARTA */
+.letter{
+  display:none;
+  background:white;
+  color:black;
+  border:6px solid red;
+  padding:28px;
+  width:90%;
+  max-width:700px;
+}
+
+
+/* GIF */
+.kiss img{
+  width:280px;
+  image-rendering:pixelated;
+  margin-bottom:20px;
+}
+
+
+/* TEXTO */
+#msg{
+  margin-bottom:14px;
+}
+
+
+.counter{
+  color:red;
+  margin-top:10px;
+  font-size:12px;
+}
+
+
+.save{
+  color:red;
+  margin-top:22px;
+  cursor:pointer;
+  animation:blink 1.2s infinite;
+}
+
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+
+<body>
+
+
+<div>
+  <!-- SOBRE -->
+  <div class="envelope" id="env">
+    <div class="heart">❤</div>
+  </div>
+
+
+  <!-- CARTA -->
+  <div class="letter" id="letter">
+    <div class="kiss">
+      <img src="kiss.gif" alt="beso pixel">
+    </div>
+
+
+    <div id="msg"></div>
+    <div class="counter" id="counter"></div>
+    <div class="save" id="save">★ SAVE ★</div>
+  </div>
+</div>
+
+
+<!-- MUSICA LOCAL -->
+<audio id="music" src="his-theme.mp3" loop></audio>
+
+
+<script>
+const env = document.getElementById("env");
+const letter = document.getElementById("letter");
+const msg = document.getElementById("msg");
+const counter = document.getElementById("counter");
+const save = document.getElementById("save");
+const music = document.getElementById("music");
+
+
+const text = "Te amo más allá de las palabras.";
+let i = 0;
+
+
+/* 18 enero 2026 - 7:24 PM Venezuela (UTC-4 → 23:24 UTC) */
+const start = new Date(Date.UTC(2026, 0, 18, 23, 24));
+
+
+function type(){
+  if(i < text.length){
+    msg.textContent += text[i++];
+    setTimeout(type,60);
+  }
+}
+
+
+function update(){
+  const now = new Date();
+  const diff = now - start;
+
+
+  if(diff < 0){
+    counter.innerHTML = "Nuestro tiempo aún no comienza ❤️";
+    return;
+  }
+
+
+  const s = Math.floor(diff / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor(s / 3600) % 24;
+  const m = Math.floor(s / 60) % 60;
+  const sec = s % 60;
+
+
+  counter.innerHTML =
+    `${d} días<br>${h} horas<br>${m} minutos<br>${sec} segundos`;
+}
+
+
+setInterval(update, 1000);
+update();
+
+
+env.onclick = ()=>{
+  env.style.display = "none";
+  letter.style.display = "block";
+  msg.textContent = "";
+  i = 0;
+  type();
+  music.volume = 0.6;
+  music.play();
+};
+
+
+save.onclick = ()=>{
+  letter.style.display = "none";
+  env.style.display = "flex";
+  music.pause();
+};
+</script>
+
+
+</body>
+</html>
